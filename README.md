@@ -4,7 +4,7 @@ Tienda online hecha con React para el examen de **Programación de Componentes**
 
 Tiene una lista de productos con carrito de compras, un formulario de contacto que guarda los datos en Firebase, inicio de sesión con Firebase Auth y subida de imágenes a Firebase Storage. También se puede exportar como APK para Android usando Cordova.
 
-- **Demo en Netlify:** _(pegar link aquí)_
+- **Demo en Netlify:** https://ex-componentes-tecnoshop.netlify.app
 - **Repositorio:** https://github.com/Naru9909/ex_componentes
 
 ## Tecnologías
