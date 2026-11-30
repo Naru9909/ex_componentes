@@ -16,8 +16,14 @@ function mensajeError(codigo) {
       return 'Ese correo ya está registrado'
     case 'auth/weak-password':
       return 'La contraseña debe tener al menos 6 caracteres'
+    case 'auth/missing-password':
+      return 'Debes ingresar una contraseña'
+    case 'auth/operation-not-allowed':
+      return 'El registro con correo no está habilitado en Firebase'
+    case 'auth/too-many-requests':
+      return 'Demasiados intentos, espera un momento'
     default:
-      return 'Ocurrió un error, intenta nuevamente'
+      return `Ocurrió un error, intenta nuevamente (${codigo})`
   }
 }
 
@@ -40,6 +46,7 @@ function Login() {
       }
       navigate('/perfil')
     } catch (err) {
+      console.error(err)
       setError(mensajeError(err.code))
     }
   }
