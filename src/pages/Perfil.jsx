@@ -1,18 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { ref, uploadBytes, getDownloadURL, listAll } from 'firebase/storage'
 import { storage } from '../firebase'
 
-// Perfil del usuario: permite subir imagenes a Firebase Storage
 function Perfil({ usuario }) {
   const [archivo, setArchivo] = useState(null)
   const [imagenes, setImagenes] = useState([])
   const [subiendo, setSubiendo] = useState(false)
   const [mensaje, setMensaje] = useState('')
 
-  // cada usuario tiene su carpeta en storage
   const carpeta = `usuarios/${usuario.uid}`
 
-  const cargarImagenes = async () => {
+  const cargarImagenes = useCallback(async () => {
     try {
       const resultado = await listAll(ref(storage, carpeta))
       const urls = await Promise.all(resultado.items.map((item) => getDownloadURL(item)))
@@ -20,13 +18,11 @@ function Perfil({ usuario }) {
     } catch (err) {
       console.error(err)
     }
-  }
+  }, [carpeta])
 
-  // al entrar a la pagina traemos las imagenes que ya subio
   useEffect(() => {
     cargarImagenes()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [usuario.uid])
+  }, [cargarImagenes])
 
   const subirImagen = async (e) => {
     e.preventDefault()

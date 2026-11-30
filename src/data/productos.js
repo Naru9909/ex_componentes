@@ -1,4 +1,3 @@
-// Lista de productos de la tienda (por ahora es estatica)
 const productos = [
   { id: 1, nombre: 'Audífonos Bluetooth', precio: 24990, imagen: 'img/audifonos.svg', descripcion: 'Audífonos inalámbricos con cancelación de ruido y 20 horas de batería.' },
   { id: 2, nombre: 'Teclado Mecánico', precio: 39990, imagen: 'img/teclado.svg', descripcion: 'Teclado mecánico switch red con luces RGB.' },

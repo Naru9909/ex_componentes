@@ -2,7 +2,6 @@ import { useParams, Link } from 'react-router-dom'
 import productos from '../data/productos'
 import { formatoPrecio } from '../utils'
 
-// Pagina que usa un parametro de la ruta (/producto/:id)
 function DetalleProducto() {
   const { id } = useParams()
   const producto = productos.find((p) => p.id === Number(id))

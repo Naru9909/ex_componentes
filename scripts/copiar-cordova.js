@@ -1,4 +1,3 @@
-// Copia el build de vite (dist) a la carpeta www del proyecto cordova
 import { cpSync, rmSync, existsSync } from 'node:fs'
 import process from 'node:process'
 

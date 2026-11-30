@@ -186,7 +186,6 @@ El APK firmado queda en `platforms/android/app/build/outputs/apk/release/`. Para
 
 > El archivo `.keystore` no se sube a GitHub (está en el `.gitignore`).
 
-## Integrantes
+## Integrante
 
-- _(nombre)_
-- _(nombre)_
+- Manuel Pereira

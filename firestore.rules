@@ -1,7 +1,6 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // cualquiera puede enviar el formulario de contacto, solo usuarios logueados pueden leerlo
     match /contactos/{id} {
       allow create: if true;
       allow read: if request.auth != null;

@@ -3,7 +3,6 @@ import { getFirestore } from 'firebase/firestore'
 import { getAuth } from 'firebase/auth'
 import { getStorage, connectStorageEmulator } from 'firebase/storage'
 
-// Los datos se leen del archivo .env (ver .env.example)
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -19,8 +18,6 @@ export const db = getFirestore(app)
 export const auth = getAuth(app)
 export const storage = getStorage(app)
 
-// Storage necesita el plan Blaze (de pago), asi que en local usamos el emulador de Firebase.
-// Para levantarlo: npm run emulador
 if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
   connectStorageEmulator(storage, '127.0.0.1', 9199)
 }

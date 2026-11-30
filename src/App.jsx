@@ -14,7 +14,6 @@ function App() {
   const [usuario, setUsuario] = useState(null)
   const [cargando, setCargando] = useState(true)
 
-  // escuchamos si el usuario inicia o cierra sesion
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUsuario(user)
@@ -37,7 +36,6 @@ function App() {
           <Route path="/producto/:id" element={<DetalleProducto />} />
           <Route path="/contacto" element={<Formulario />} />
           <Route path="/login" element={usuario ? <Navigate to="/perfil" /> : <Login />} />
-          {/* ruta protegida: si no hay sesion lo mandamos al login */}
           <Route path="/perfil" element={usuario ? <Perfil usuario={usuario} /> : <Navigate to="/login" />} />
           <Route path="*" element={<p>Página no encontrada</p>} />
         </Routes>

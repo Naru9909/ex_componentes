@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth'
 import { auth } from '../firebase'
 
-// traduce algunos codigos de error de firebase para mostrarlos al usuario
 function mensajeError(codigo) {
   switch (codigo) {
     case 'auth/invalid-email':
@@ -30,7 +29,7 @@ function mensajeError(codigo) {
 function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [registro, setRegistro] = useState(false) // false = login, true = crear cuenta
+  const [registro, setRegistro] = useState(false)
   const [error, setError] = useState('')
   const navigate = useNavigate()
 

@@ -1,5 +1,3 @@
-// Levanta el emulador de Firebase Storage.
-// Si no hay Java en el PATH, intenta usar el que trae Android Studio.
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import path from 'node:path'

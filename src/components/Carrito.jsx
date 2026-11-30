@@ -1,6 +1,5 @@
 import { formatoPrecio } from '../utils'
 
-// Muestra lo que hay en el carrito. Tambien es hijo de ListaProductos
 function Carrito({ items, onQuitar, onVaciar }) {
   const total = items.reduce((suma, item) => suma + item.precio * item.cantidad, 0)
 

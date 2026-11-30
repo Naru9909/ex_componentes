@@ -12,20 +12,17 @@ const estadoInicial = {
   mensaje: '',
 }
 
-// Formulario de contacto. Valida con simple-react-validator y guarda en Firestore
 class Formulario extends Component {
   constructor(props) {
     super(props)
     this.state = { ...estadoInicial, enviando: false, exito: false, error: '' }
 
-    // mensajes en español y con clase de bootstrap
     this.validator = new SimpleReactValidator({
       locale: 'es',
       className: 'text-danger small',
     })
   }
 
-  // un solo metodo para todos los inputs, usando el name del input
   handleChange = (e) => {
     this.setState({ [e.target.name]: e.target.value, exito: false })
   }
@@ -34,7 +31,6 @@ class Formulario extends Component {
     e.preventDefault()
 
     if (!this.validator.allValid()) {
-      // mostrar los errores
       this.validator.showMessages()
       this.forceUpdate()
       return
@@ -44,7 +40,6 @@ class Formulario extends Component {
 
     try {
       const { nombre, email, telefono, asunto, mensaje } = this.state
-      // guardamos en la coleccion "contactos"
       await addDoc(collection(db, 'contactos'), {
         nombre,
         email,
