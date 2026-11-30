@@ -5,7 +5,7 @@ Tienda online hecha con React para el examen de **Programación de Componentes**
 Tiene una lista de productos con carrito de compras, un formulario de contacto que guarda los datos en Firebase, inicio de sesión con Firebase Auth y subida de imágenes a Firebase Storage. También se puede exportar como APK para Android usando Cordova.
 
 - **Demo en Netlify:** _(pegar link aquí)_
-- **Repositorio:** _(pegar link de GitHub aquí)_
+- **Repositorio:** https://github.com/Naru9909/ex_componentes
 
 ## Tecnologías
 
@@ -57,6 +57,12 @@ tienda-react/
    npm run dev
    ```
 
+4. (Opcional, para subir imágenes) en otra terminal levantar el emulador de Storage:
+
+   ```bash
+   npm run emulador
+   ```
+
 ## Lo que se hizo en cada ejercicio
 
 ### Ejercicio 1 – Componentes y carrito
@@ -79,6 +85,23 @@ tienda-react/
 - **Firebase Auth:** registro e inicio de sesión con correo y contraseña. La página `/perfil` está protegida, si no hay sesión te manda al login.
 - **Firebase Storage:** en el perfil se pueden subir imágenes, cada usuario tiene su carpeta `usuarios/<uid>`.
 
+### Nota sobre Storage (emulador)
+
+Desde 2024 Firebase pide el plan **Blaze** (con tarjeta de crédito) para activar Storage en proyectos nuevos. Como es un proyecto de estudio, usamos el **emulador local de Firebase** (Firebase Local Emulator Suite), que funciona igual que el servicio real pero corre en el computador.
+
+Cuando la app se abre en `localhost`, `src/firebase.js` conecta Storage al emulador automáticamente. Auth y Firestore siguen usando el proyecto real de Firebase.
+
+Para usarlo hay que tener Java (JDK 17 o superior; sirve el que trae Android Studio) y levantarlo en otra terminal:
+
+```bash
+npm run emulador
+```
+
+- Emulador de Storage: `127.0.0.1:9199`
+- Panel para ver los archivos subidos: http://127.0.0.1:4000/storage
+
+En la versión publicada en Netlify la subida de imágenes no funciona porque el emulador solo corre en local.
+
 ## Configuración de Firebase
 
 En la consola de Firebase:
@@ -86,7 +109,13 @@ En la consola de Firebase:
 1. Crear el proyecto y registrar una app web.
 2. **Authentication** → habilitar *Correo electrónico/contraseña*.
 3. **Firestore Database** → crear la base de datos.
-4. **Storage** → activarlo.
+4. **Storage** → se usa el emulador (ver la nota de arriba).
+
+Las reglas están en `firestore.rules` y `storage.rules`. Las de Firestore se suben con:
+
+```bash
+npx firebase-tools deploy --only firestore:rules
+```
 
 Reglas usadas:
 
